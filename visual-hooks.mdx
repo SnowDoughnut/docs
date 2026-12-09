@@ -32,25 +32,25 @@ Yapper ads add four small openings of their own, filmed face to camera: hands co
 
 ## When each hook fits
 
-The MCP ranks this list against the context of the video and offers the ones that fit best (four in a dialog, five in chat), using the [context facets](/mcp-registry#context-facets). A hook whose Avoid when matches is left out.
+The MCP ranks this list against the context of the video and offers the ones that fit best (four in a dialog, five in chat), using the [context facets](/mcp-registry#context-facets). A hook whose Avoid when matches is left out. Suggest when is what lets the MCP [offer one unprompted](/mcp-conversation#suggesting-components) where the intake didn't ask for a visual hook.
 
-| Hook | Best for | Avoid when |
-| :-- | :-- | :-- |
-| Slide into frame | length: short; channel: tiktok, meta, organic-social |  |
-| Quick zoom out | business: ecommerce, local; length: short |  |
-| Random object as a mic | goal: awareness; audience: cold; channel: tiktok, organic-social | business: b2b, sales-led |
-| Laptop turn | business: saas, b2b; goal: consideration |  |
-| Camera pull back | business: ecommerce, local; goal: awareness |  |
-| Talk in front of the subject | business: ecommerce, local; proof: numbers, reviews |  |
-| Wired earphone mic | audience: cold; channel: tiktok, organic-social |  |
-| Camera rotate | length: short; channel: tiktok, meta |  |
-| Close-up stack montage | business: ecommerce; goal: conversion; length: short |  |
-| Object metaphor | goal: awareness, consideration; audience: cold |  |
-| Split-screen whiteboard | business: saas, b2b; goal: consideration; length: long |  |
-| Physical timer countdown | offer: sale, event, trial; goal: conversion | offer: evergreen |
-| Unrelated action while talking | length: long; business: b2c; audience: cold |  |
-| Driving and talking | length: long; business: b2c |  |
-| Walk towards camera and talk | goal: awareness; audience: cold |  |
+| Hook | Best for | Avoid when | Suggest when |
+| :-- | :-- | :-- | :-- |
+| Slide into frame | length: short; channel: tiktok, meta, organic-social |  | A talking-head video needs movement in the first second |
+| Quick zoom out | business: ecommerce, local; length: short |  | The product or the setting is worth revealing |
+| Random object as a mic | goal: awareness; audience: cold; channel: tiktok, organic-social | business: b2b, sales-led | The brand voice is playful and the script is a talking head |
+| Laptop turn | business: saas, b2b; goal: consideration |  | The product is software, or there is a screen to show |
+| Camera pull back | business: ecommerce, local; goal: awareness |  | The full product or space is the payoff |
+| Talk in front of the subject | business: ecommerce, local; proof: numbers, reviews |  | There is a product, place, or result to stand in front of |
+| Wired earphone mic | audience: cold; channel: tiktok, organic-social |  | The script plays as a street interview or a hot take |
+| Camera rotate | length: short; channel: tiktok, meta |  | A short clip needs energy in the first second |
+| Close-up stack montage | business: ecommerce; goal: conversion; length: short |  | The product has textures or details worth showing |
+| Object metaphor | goal: awareness, consideration; audience: cold |  | The problem is abstract, like wasted spend or lost time |
+| Split-screen whiteboard | business: saas, b2b; goal: consideration; length: long |  | The idea needs explaining, like a process or a number |
+| Physical timer countdown | offer: sale, event, trial; goal: conversion | offer: evergreen | The script has a real deadline or a time-saving point |
+| Unrelated action while talking | length: long; business: b2c; audience: cold |  | A long talking-head script needs to feel casual |
+| Driving and talking | length: long; business: b2c |  | A creator tells a personal story or opinion |
+| Walk towards camera and talk | goal: awareness; audience: cold |  | A confident opening line to people who don't know the brand |
 
 A new visual hook is a new row in both tables. It joins the ranking the moment it is published.
 
@@ -75,7 +75,7 @@ Two guardrails hold whatever the hook:
 {/* sd-wiring:start, MCP wiring. Stripped from the public site at launch. Schema: /mcp-registry */}
 
 <Accordion title="MCP wiring">
-  **Type:** list<br />**Domains:** creative, video<br />**Provides:** `visual-hook`<br />**Uses:** `hook-type`, `legal-triggers`<br />**Best for:** per row, in When each hook fits
+  **Type:** list<br />**Domains:** creative, video<br />**Provides:** `visual-hook`, `component:visual-hook`<br />**Uses:** `hook-type`, `legal-triggers`<br />**Best for:** per row, in When each hook fits<br />**Applies to:** `creative-brief`, `skill:video-editing`, `skill:yapper-framework`, `skill:ad-creation`
 </Accordion>
 
 {/* sd-wiring:end */}

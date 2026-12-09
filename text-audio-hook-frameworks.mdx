@@ -34,15 +34,15 @@ The list, and the roofer and salesperson examples, come from a short-form breakd
 
 ## When each one fits
 
-The MCP ranks this list against the context of the ad and offers the ones that fit best (four in a dialog, five in chat), using the [context facets](/mcp-registry#context-facets). A framework whose Avoid when matches is left out.
+The MCP ranks this list against the context of the ad and offers the ones that fit best (four in a dialog, five in chat), using the [context facets](/mcp-registry#context-facets). A framework whose Avoid when matches is left out. Suggest when is what lets the MCP [offer one unprompted](/mcp-conversation#suggesting-components) where the intake didn't ask for an opening line.
 
-| Framework | Best for | Avoid when |
-| :-- | :-- | :-- |
-| If you're X, pay attention | audience: cold; goal: awareness, consideration; business: b2b, local, sales-led | audience: customers |
-| Most X are Y because | audience: cold; goal: consideration; business: b2b, local, sales-led |  |
-| The reason you X is | goal: consideration, conversion; audience: cold, warm |  |
-| X! | length: short; audience: cold; channel: meta, tiktok |  |
-| X is Y | goal: awareness; audience: cold; length: short |  |
+| Framework | Best for | Avoid when | Suggest when |
+| :-- | :-- | :-- | :-- |
+| If you're X, pay attention | audience: cold; goal: awareness, consideration; business: b2b, local, sales-led | audience: customers | The audience can be named in their own words: a job, a role, or a situation |
+| Most X are Y because | audience: cold; goal: consideration; business: b2b, local, sales-led |  | The audience shares a pain the product explains |
+| The reason you X is | goal: consideration, conversion; audience: cold, warm |  | The audience has a problem and the product removes its cause |
+| X! | length: short; audience: cold; channel: meta, tiktok |  | The audience has a short name worth shouting, such as a trade |
+| X is Y | goal: awareness; audience: cold; length: short |  | The audience has a strong feeling about their own work |
 
 A new framework is a new row in every table. It joins the ranking the moment it is published.
 
@@ -65,7 +65,7 @@ A new framework is a new row in every table. It joins the ranking the moment it 
 {/* sd-wiring:start, MCP wiring. Stripped from the public site at launch. Schema: /mcp-registry */}
 
 <Accordion title="MCP wiring">
-  **Type:** list<br />**Domains:** copy, creative, video<br />**Provides:** `hook-framework`<br />**Uses:** `hook-type`, `visual-hook`, `approved-claims`, `customer-profile`, `messaging`<br />**Best for:** per row, in When each one fits
+  **Type:** list<br />**Domains:** copy, creative, video<br />**Provides:** `hook-framework`, `component:hook-framework`<br />**Uses:** `hook-type`, `visual-hook`, `approved-claims`, `customer-profile`, `messaging`<br />**Best for:** per row, in When each one fits<br />**Applies to:** `copy-template:meta`, `copy-template:tiktok`, `copy-template:linkedin`, `copy-template:organic-social`, `creative-brief`, `skill:video-editing`, `skill:yapper-framework`
 </Accordion>
 
 {/* sd-wiring:end */}

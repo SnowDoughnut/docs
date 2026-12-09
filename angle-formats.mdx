@@ -1,0 +1,70 @@
+---
+title: "Angle formats"
+description: "The standard kinds of argument an ad can lead with, such as us vs them, problem, or social proof: what each one argues, its naming code, and when it fits. Pick one when writing a new angle, and the brand's angle library and naming dictionary pick up its code."
+launch: "private"
+---
+
+An [angle](/angle-concepts) is the specific argument, customer truth, or perspective an ad leads with to explain why a buyer should care and act. An angle format is the standard shape of that argument, the one marketers reuse across brands: us vs them, the problem, the outcome, the bigger picture.
+
+The format is shared; the angle is the brand's own. "Us vs them" is the format. A bakery software brand arguing "spreadsheets tell you what you baked, we tell you what to bake" is the angle.
+
+## The formats
+
+| # | Angle format | Code | What it argues | Example |
+| :-- | :-- | :-- | :-- | :-- |
+| 1 | Social proof | `SOCPROOF` | Others like the buyer already chose it | 3,500 bakeries run their mornings on Doughnut Labs |
+| 2 | Discount | `DISC` | The price is lower now than it will be | 20% off your first quarter |
+| 3 | Urgency | `URG` | Waiting costs the buyer something | Launch pricing ends Friday |
+| 4 | Problem | `PROB` | The pain comes first, the product second, as problem then solution | Still rebuilding the production sheet every Friday? |
+| 5 | Outcome | `OUTC` | The result the buyer gets, not the product | Monday's report, done before you arrive |
+| 6 | Feature | `FEAT` | One specific capability is worth the switch | Live tray counts, updated every minute |
+| 7 | Us vs them | `USVSTHEM` | A contrast with an alternative the buyer knows: a competitor, a category, or the old way | Spreadsheets tell you what you baked. Doughnut Labs tells you what to bake |
+| 8 | Big picture | `BIGPIC` | The product belongs to a larger shift the buyer should be part of | Bakeries that plan from data are pulling ahead of the ones that plan from habit |
+
+## When each format fits
+
+The MCP ranks this list against the context of the work and offers the ones that fit best, using the [context facets](/mcp-registry#context-facets). A format whose Avoid when matches is left out. Suggest when is what lets the MCP [offer one unprompted](/mcp-conversation#suggesting-components).
+
+| Angle format | Best for | Avoid when | Suggest when |
+| :-- | :-- | :-- | :-- |
+| Social proof | proof: reviews, numbers; audience: cold | proof: none | The brand has a customer count, reviews, or named customers it can cite |
+| Discount | offer: sale, trial; goal: conversion; audience: warm, retargeting | offer: evergreen | The request is a sale, coupon, or discount |
+| Urgency | offer: sale, event, launch; goal: conversion | offer: evergreen | The offer or event has a real end date |
+| Problem | goal: awareness, consideration; audience: cold | audience: customers | The request names a pain the audience feels |
+| Outcome | goal: consideration, conversion; proof: numbers |  | The result the customer gets is clear and easy to picture |
+| Feature | audience: warm, retargeting, customers; offer: launch | audience: cold | A feature is new, or competitors don't have it |
+| Us vs them | goal: consideration; audience: cold, warm; business: saas, b2b, ecommerce | audience: customers | The audience knows a competitor, a category, or an old way the product replaces |
+| Big picture | goal: awareness; audience: cold; length: long | audience: retargeting | The category is changing, or the audience doesn't yet see the problem |
+
+A new angle format is a new row in both tables, with a code that no other dictionary uses. It joins the ranking the moment it is published.
+
+## Using one
+
+When a brand runs an angle format for the first time, three records change:
+
+1. **The angle library.** The brand's own angle gets a row in the [angle library](/angle-library), with the format's code as its type. The row holds what is specific to the brand, such as who "them" is.
+2. **The naming dictionary.** If the code isn't in the brand's [message angle dictionary](/ad-name-conventions#message-angle) yet, it is added there, so ad names carry it.
+3. **The ad name.** Every ad running the angle carries the format's code in the message angle position: `AutoGlaze-STATIC-USVSTHEM-FREETRIAL-TRY-LP`.
+
+The code stays the format's code, so reports compare angle formats against each other across every brand angle that uses them. The library row is where two angles of the same format, such as us vs spreadsheets and us vs a named competitor, are told apart.
+
+## Guardrails
+
+- **Comparisons go to legal.** An us vs them angle that names or shows a competitor runs through [legal review](/legal-review-process).
+- **Discount and urgency have to be true.** The price, the deadline, and the terms are real, or the angle is the kind of claim legal review exists to catch.
+- **The proof comes from messaging.** Social proof and outcome angles use numbers from the approved claims table in [messaging](/messaging), never new ones.
+
+## Related resources
+
+- [**Angle concepts**](/angle-concepts) How an angle format, an angle, and a hook differ.
+- [**Angle library**](/angle-library) Where a brand's angles are filed, each carrying a format's code.
+- [**Ad naming conventions**](/ad-name-conventions#message-angle) Where the code goes in the ad name.
+- [**Hook types**](/hook-types) The opening lines that execute an angle.
+
+{/* sd-wiring:start, MCP wiring. Stripped from the public site at launch. Schema: /mcp-registry */}
+
+<Accordion title="MCP wiring">
+  **Type:** list<br />**Domains:** strategy, copy, creative, naming<br />**Provides:** `angle-format`, `component:angle-format`<br />**Uses:** `angle-type`, `approved-claims`, `concept:angle`, `legal-triggers`, `library:angle`<br />**Best for:** per row, in When each format fits<br />**Applies to:** `angle-brief`, `campaign-brief`, `copy-brief`, `creative-brief`, `email-brief`, `landing-page-brief`, `social-brief`, `copy-template`
+</Accordion>
+
+{/* sd-wiring:end */}

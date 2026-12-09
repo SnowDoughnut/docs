@@ -81,12 +81,12 @@ The run card an agent executes this skill from, in order. The turn-by-turn contr
 | Ask 1 | Ad format: in-feed, Spark, carousel, video shopping, or TopView. Skip when the brief names it |
 | Ask 2 | Variant count. Skip when the brief set it; flag a count of one as a frequency risk |
 | Ask 3 | The video, or for a Spark ad the source post link. Skip when attached |
-| Ask 4 | The angle, offered from the [angle library](/angle-library). Skip when the brief names one |
+| Ask 4 | The angle: a live one from the [angle library](/angle-library), or a new one from [angle formats](/angle-formats). Skip when the brief names one |
 | Ask 5 | Hook types, one per variant, the best-ranked options from [hook types](/hook-types). Skip those the angle brief drafts, and for a Spark ad, whose caption is locked |
 | Ask 6 | Landing page URL. Skip when the brief names it |
 | Ask 7 | Documents on hand: brand voice, messaging, briefs. Skip any attached or recorded at setup |
 
-There is no copy framework question. A 100-character caption has room for one hook, not a structure. | Pulls | The format's copy template, the [angle brief](/angle-brief), the [copy brief](/copy-brief), [brand voice and tone](/brand-voice-and-tone), [messaging](/messaging), [hook types](/hook-types), and for Spark ads the third-party section of [logo usage](/logo-usage) | | Rules | The three rules above | | Output | One filled template per variant, delivered to the export destination, with every blank listed next to the fact that would unlock it |
+There is no copy framework question. A 100-character caption has room for one hook, not a structure. | Suggest | Up to three [components](/mcp-conversation#suggesting-components) that pass the gate, next to the user's own version, before drafting. Skip groups the asks already covered | | Pulls | The format's copy template, the [angle brief](/angle-brief), the [copy brief](/copy-brief), [brand voice and tone](/brand-voice-and-tone), [messaging](/messaging), [hook types](/hook-types), and for Spark ads the third-party section of [logo usage](/logo-usage) | | Rules | The three rules above | | Output | One filled template per variant, delivered to the export destination, with every blank listed next to the fact that would unlock it |
 
 Pick-list asks batched into dialogs of up to four, free-text asks one per turn in chat, and nothing asked that the documents already answer.
 
