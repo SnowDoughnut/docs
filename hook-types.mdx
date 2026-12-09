@@ -25,20 +25,20 @@ A hook type is a family, not a finished line. "Scarcity" is the type; "Only 40 o
 
 ## When each type fits
 
-The MCP ranks this list against the context of the ad and offers the ones that fit best (four in a dialog, five in chat), using the [context facets](/mcp-registry#context-facets). A type whose Avoid when matches is left out.
+The MCP ranks this list against the context of the ad and offers the ones that fit best (four in a dialog, five in chat), using the [context facets](/mcp-registry#context-facets). A type whose Avoid when matches is left out. Suggest when is what lets the MCP [offer one unprompted](/mcp-conversation#suggesting-components) where the intake didn't ask for a hook.
 
-| Type | Best for | Avoid when |
-| :-- | :-- | :-- |
-| FOMO | offer: launch, sale; audience: warm, retargeting | proof: none |
-| Scarcity | offer: sale, launch, event; goal: conversion | offer: evergreen |
-| Urgency | offer: sale, event, trial; goal: conversion | offer: evergreen |
-| Social proof | proof: reviews, numbers; audience: cold | proof: none |
-| Value | offer: sale, trial; goal: conversion |  |
-| Risk reversal | offer: trial; audience: warm, retargeting; goal: conversion |  |
-| Curiosity | goal: awareness, consideration; audience: cold | audience: customers |
-| Problem call-out | goal: awareness, consideration; audience: cold | audience: customers |
-| Bold result | proof: numbers; business: b2b, saas | proof: none |
-| Question | goal: awareness; audience: cold; length: short |  |
+| Type | Best for | Avoid when | Suggest when |
+| :-- | :-- | :-- | :-- |
+| FOMO | offer: launch, sale; audience: warm, retargeting | proof: none | Others in the audience already use or buy it, and that can be shown |
+| Scarcity | offer: sale, launch, event; goal: conversion | offer: evergreen | Stock, seats, or slots are limited and the count is real |
+| Urgency | offer: sale, event, trial; goal: conversion | offer: evergreen | The offer or event has a real end date |
+| Social proof | proof: reviews, numbers; audience: cold | proof: none | The brand has a customer count, reviews, or named customers it can cite |
+| Value | offer: sale, trial; goal: conversion |  | The offer has a price, discount, or saving worth leading with |
+| Risk reversal | offer: trial; audience: warm, retargeting; goal: conversion |  | There is a guarantee, a free trial, or easy cancellation |
+| Curiosity | goal: awareness, consideration; audience: cold | audience: customers | The product does something the audience doesn't expect |
+| Problem call-out | goal: awareness, consideration; audience: cold | audience: customers | The request names a pain the audience feels |
+| Bold result | proof: numbers; business: b2b, saas | proof: none | An approved, specific result number exists |
+| Question | goal: awareness; audience: cold; length: short |  | The audience can picture themselves in the situation the product changes |
 
 A new hook type is a new row in both tables. It joins the ranking the moment it is published.
 
@@ -67,7 +67,7 @@ Two guardrails hold whatever the type:
 {/* sd-wiring:start, MCP wiring. Stripped from the public site at launch. Schema: /mcp-registry */}
 
 <Accordion title="MCP wiring">
-  **Type:** list<br />**Domains:** copy, creative<br />**Provides:** `hook-type`<br />**Uses:** `angle-brief`, `approved-claims`, `copy-framework`, `legal-triggers`, `messaging`<br />**Best for:** per row, in When each type fits
+  **Type:** list<br />**Domains:** copy, creative<br />**Provides:** `hook-type`, `component:hook-type`<br />**Uses:** `angle-brief`, `approved-claims`, `copy-framework`, `legal-triggers`, `messaging`<br />**Best for:** per row, in When each type fits<br />**Applies to:** `copy-template:meta`, `copy-template:linkedin`, `copy-template:tiktok`, `copy-template:organic-social`, `copy-template:email`, `copy-template:landing-page`, `copy-brief`, `creative-brief`, `social-brief`
 </Accordion>
 
 {/* sd-wiring:end */}
