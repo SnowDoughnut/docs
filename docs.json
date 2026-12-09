@@ -186,7 +186,6 @@
                   "creative-brief-concepts",
                   "landing-page-brief-concepts",
                   "copy-brief-concepts",
-                  "hook-types",
                   "cta-buttons"
                 ]
               }
@@ -248,8 +247,7 @@
                 "pages": [
                   "campaign-structure-best-practices",
                   "creative-best-practices",
-                  "copy-best-practices",
-                  "copywriting-frameworks"
+                  "copy-best-practices"
                 ]
               },
               {
@@ -1066,9 +1064,12 @@
           {
             "dropdown": "Components",
             "pages": [
+              "hook-types",
               "visual-hooks",
               "text-audio-hook-frameworks",
-              "ad-formats"
+              "ad-formats",
+              "angle-formats",
+              "copywriting-frameworks"
             ]
           }
         ]

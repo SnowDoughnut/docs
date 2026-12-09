@@ -8,7 +8,7 @@ One row per angle. An angle is not in production until it has a row here.
 The library exists to answer a question no individual brief can: across everything running right now, how many different arguments are actually in market. An account with twenty creatives and one argument has a diversity problem that only shows up when the angles are listed side by side.
 
 <Info>
-  Rows are filled from a completed [angle brief](/angle-brief). Type values come from the [message angle dictionary](/ad-name-conventions#message-angle) in the ad naming conventions, which is what a report groups by.
+  Rows are filled from a completed [angle brief](/angle-brief). Type values are [angle format](/angle-formats) codes, kept in the [message angle dictionary](/ad-name-conventions#message-angle) in the ad naming conventions, which is what a report groups by. A brand's first angle in a new format adds that format's code to the dictionary.
 </Info>
 
 ## Before you add an angle
@@ -117,12 +117,12 @@ At each review, for every live angle:
 {/* sd-wiring:start, MCP wiring. Stripped from the public site at launch. Schema: /mcp-registry */}
 
 <Accordion title="MCP wiring">
-  **Type:** library<br />**Domains:** strategy, creative, copy<br />**Provides:** `library:angle`<br />**Uses:** `angle-brief`, `angle-type`, `concept:angle`, `customer-profile`
+  **Type:** library<br />**Domains:** strategy, creative, copy<br />**Provides:** `library:angle`<br />**Uses:** `angle-brief`, `angle-format`, `angle-type`, `concept:angle`, `customer-profile`
 
   **Asks, in order:**
 
   1. Which customer profile? Options: `library:customer-profile`. Skip when: brief names it.
-  2. Which angle type, and is it a gap in coverage? Options: `angle-type`. Skip when: angle brief attached.
+  2. Which angle format, and is it a gap in coverage? Options: `angle-type` first, then `angle-format` for one the brand hasn't run. Skip when: angle brief attached.
 
   **Output:** Pick from existing live angles, or a new row + coverage update
 </Accordion>
