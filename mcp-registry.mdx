@@ -43,6 +43,32 @@ Best for and Avoid when use only these values, so every option across the framew
 
 A new facet value gets added here first, then used.
 
+## Components
+
+A component is a reusable technique the MCP offers as an upgrade while it works: an ad format, a hook, a copy framework, an angle format, a persuasion principle. Component groups live in the Components dropdown under the Skills tab, one page per group of related components, with each short component as a row. Each group page provides `component:` plus its own key next to that key, so `component` finds every group, including groups added later.
+
+Every component carries these fields:
+
+| Field | What it holds | Where it sits |
+| :-- | :-- | :-- |
+| Best for, Avoid when | Values from the context facets above | Per row |
+| Applies to | The deliverable keys the component can improve. A key matches everything below it: `copy-template` covers all copy, `copy-template:email` only email | In the wiring block when every row shares it, in a column when rows differ |
+| Suggest when | Plain-language signals in the request or brief that make it worth offering, such as "the offer is a coupon, discount, or amount off" | Per row |
+| Source | The creator and a link to where the idea came from, given when a user asks | Per row, on rows added from a source |
+
+The deliverable key is the Provides key of the template, brief, or skill being filled: email copy is `copy-template:email`, a video edit is `skill:video-editing`, a creative brief is `creative-brief`. A new process, brief, or template can receive components the day it registers its key, with no other wiring.
+
+How components are offered, from the gate to the change warning, is in [how the MCP talks](/mcp-conversation#suggesting-components).
+
+### Add a component group
+
+1. Create the page in the Components dropdown with `launch: "private"`, named for what its rows have in common, such as Persuasion principles.
+2. Wire it as a list: Provides its own key and the same key under `component:`, and Applies to when every row shares it.
+3. Give it a table of the components, then a When each fits table with Best for, Avoid when, Suggest when, and Source, plus Applies to when rows differ.
+4. Add both keys to the capability index below.
+
+Rows are written in Snow Doughnut's own words for how the framework uses the idea, and carry no claims or statistics. A component that repeats an existing row is merged into it, with the new source added.
+
 ## Wire in a new page
 
 Add the block at the bottom of the page, above the endcap if the page has one, and fill in:
@@ -281,6 +307,18 @@ Every key in use, and the pages that provide it.
 | `visual-hook` | [Visual hooks](/visual-hooks) |
 | `hook-framework` | [Text / audio hook frameworks](/text-audio-hook-frameworks) |
 
+### Components
+
+| Key | Provided by |
+| :-- | :-- |
+| `component` | Every component group below |
+| `component:ad-format` | [Ad formats](/ad-formats) |
+| `component:angle-format` | [Angle formats](/angle-formats) |
+| `component:copy-framework` | [Copywriting frameworks](/copywriting-frameworks) |
+| `component:hook-framework` | [Text / audio hook frameworks](/text-audio-hook-frameworks) |
+| `component:hook-type` | [Hook types](/hook-types) |
+| `component:visual-hook` | [Visual hooks](/visual-hooks) |
+
 ### KPI definitions and starter packs
 
 | Key | Provided by |
@@ -390,6 +428,7 @@ Every key in use, and the pages that provide it.
 | :-- | :-- |
 | `cta-button` | [CTA buttons](/cta-buttons), with `:meta`, `:google`, `:linkedin`, and `:tiktok` below it |
 | `angle-brief` | [Angle brief](/angle-brief) |
+| `angle-format` | [Angle formats](/angle-formats) |
 | `angle-template` | [Angle template](/angle-template) |
 | `angle-type` | [Ad naming conventions](/ad-name-conventions) |
 | `approval-route` | [Approval process](/approval-process) |
@@ -481,7 +520,7 @@ Lists several processes ask from, and the one place each is kept.
 {/* sd-wiring:start, MCP wiring. Stripped from the public site at launch. Schema: /mcp-registry */}
 
 <Accordion title="MCP wiring">
-  **Type:** mcp<br />**Domains:** mcp<br />**Provides:** `registry`<br />**Uses:** `conversation-contract`, `router`
+  **Type:** mcp<br />**Domains:** mcp<br />**Provides:** `registry`<br />**Uses:** `component`, `conversation-contract`, `router`
 </Accordion>
 
 {/* sd-wiring:end */}
