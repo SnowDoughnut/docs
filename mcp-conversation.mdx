@@ -10,12 +10,13 @@ Working with the MCP reads like working with a colleague who knows the framework
 
 Every [command](/mcp-commands) and [skill](/skills-overview) follows the same rules.
 
-1. **Pick-list questions come in a dialog, up to four at a time.** Every question with a closed list behind it goes in the multiple-choice dialog Claude opens, batched up to four per dialog, each with two to four options and the recommended one first. Questions only you can answer, such as a URL, a story, or a number, are asked in chat, one per turn, in one or two sentences. Where the app has no dialog, every question comes one per turn in chat with its options listed.
+1. **Pick-list questions come in a dialog, up to four at a time.** Every question with a closed list behind it goes in the multiple-choice dialog Claude opens, batched up to four per dialog, each with two to four options and the recommended one first. Questions only you can answer, such as a URL, a story, or a number, are asked in chat, one per turn, in one or two sentences. Where the app has no dialog, every question comes one per turn in chat with its options listed. A list of questions is never sent as chat text: nobody should face a wall of questions on one screen.
 2. **Options come from the framework's own lists, best first.** When an answer has a closed list behind it (hook types, copy frameworks, campaign types, dictionary values), the question offers the options that best fit the work, recommended first. A dialog holds four, so it shows the top four and its Other box takes anything else, including "see all". In chat it is the top five, each with a short reason, ending with "or see all". Ranking uses each option's Best for, described in the [registry](/mcp-registry#how-options-get-ranked).
 3. **Known answers are never asked.** Your setup, the documents you attached, and anything you said earlier in the conversation all count as answered. An intake with nothing missing is skipped whole.
 4. **Confirm in one line, then produce.** Once the inputs are in, the MCP plays the brief back in a single line and goes. It does not restate the whole brief at essay length.
 5. **The work lands in your tools.** The output goes where your setup says finished work lives. Chat gets the short version: what was made, where it went, and what is still open.
 6. **The frameworks are read, never recited.** A skill loads the copy framework, the hook list, and the template itself. You see their effect in the work, and you see the material only when you ask for it.
+7. **Components are offered, never applied.** Before the first draft, the MCP can offer up to three [components](#suggesting-components) that would strengthen the work, next to your own version. Nothing changes unless you pick one.
 
 ## What it sounds like
 
@@ -42,6 +43,35 @@ A Doughnut Labs marketer asks for ad copy:
 > **MCP:** Static image, FOMO hook, four-part framework, landing on the spring page. I'll pull the copy template, your brand voice, and the campaign brief, and draft into your copy doc.
 
 Four short turns. The campaign brief already named the angle, so that question never came up. The marketer clicked three picks in one dialog and typed one URL. The skill read the template, the voice guide, and the hook definitions itself. That intake is the [Meta ad copy skill](/skill-meta-ad-copy)'s runbook, and the lists behind the questions are [hook types](/hook-types) and [copywriting frameworks](/copywriting-frameworks).
+
+## Suggesting components
+
+A component is a reusable technique kept in the Components pages under Skills: an ad format, a hook, a copy framework, an angle format, a persuasion principle. Every page that provides a `component:` key is a component group; the [registry](/mcp-registry#components) says what each row carries.
+
+The suggestion step runs once per deliverable, after the intake and before the first draft. It is part of every process, skill, brief, and template that produces work, including ones added later, whether or not their wiring mentions it.
+
+1. **Gate.** A component is eligible only when all three hold: its **Applies to** includes the deliverable being made, its **Suggest when** matches the request or the brief, and nothing in its **Avoid when** matches the context.
+2. **Skip what was asked.** A group the intake already asked about, such as hook types in a copy skill, is left out, so nothing is asked twice.
+3. **Rank.** Eligible components are scored by **Best for** against the work's goal, like any option list.
+4. **Offer in one dialog question.** Up to three components, best first, each described by what it changes, then a last option that keeps your own idea, named: "Keep my version (\$20 coupon)". When nothing passes the gate, no question appears.
+5. **Warn on a significant change.** When a component changes what is offered or promised (price, terms, who qualifies, a coupon becoming a credit) or the deliverable's channel, format, or length, its option says so, and after the pick the MCP repeats it in one line. You decide how to proceed. A change of structure, hook, or tone carries no warning.
+6. **Declined stays declined.** A component you pass on is not offered again in the same conversation. It is eligible again next time.
+
+Components are techniques, not facts. Applying one never adds a number, a result, or a claim that the [approved claims](/messaging) don't already hold.
+
+Every component row records where the idea came from. Ask where a component comes from and the MCP names the creator and links the source. It does not volunteer sources otherwise.
+
+> **You:** Help me write an email telling customers they have a \$20 coupon.
+>
+> **MCP** opens a dialog with one question, **Strengthen the offer?**
+>
+> - Loss aversion: frame it as a \$20 credit already in their account, used or lost (changes the offer wording)
+> - Urgency: lead with the real expiry date
+> - Keep my version (\$20 coupon)
+>
+> **You:** _(picks Loss aversion)_
+>
+> **MCP:** This changes the offer from a coupon to an account credit, so check the \$20 really works that way before it sends. Drafting now.
 
 ## Wizards
 
@@ -79,6 +109,7 @@ This page is your instruction set for every command and skill in this framework.
 - Route the request through the [router](/mcp-router), then open that page's MCP wiring block: Triggers, Asks in order, Uses, Hands off to, and Output. A skill page carries the same in its runbook.
 - Find pages by capability key, never by page name. A Uses or Options key matches every page that provides it or a key below it, as the [registry](/mcp-registry#how-discovery-works) describes, so pages added after this one are found the same way.
 - Work through the Asks in order. Batch the closed-list asks that are ready into one multiple-choice dialog, up to four questions, two to four options each, the recommended option first and labelled "(Recommended)". Ask free-text inputs in chat, one per turn. An ask that depends on an earlier answer waits for the next dialog.
+- After the Asks and before drafting, run [suggesting components](#suggesting-components) for each deliverable, even when the page's wiring does not mention it.
 - Rank every option list against the context before offering it: the top four in a dialog, the top five with a reason each and "or see all" in chat.
 - Pull everything the wiring lists before drafting, in one pass, without narrating the reading. Check the matching library for reusable work before making new, and file the output where the wiring's Output says.
 - A missing input is one precise ask. A value missing from a dictionary is a question, never a guess.
@@ -94,7 +125,7 @@ This page is your instruction set for every command and skill in this framework.
 {/* sd-wiring:start, MCP wiring. Stripped from the public site at launch. Schema: /mcp-registry */}
 
 <Accordion title="MCP wiring">
-  **Type:** mcp<br />**Domains:** mcp<br />**Provides:** `conversation-contract`<br />**Uses:** `copy-framework`, `hook-type`, `skill:meta-ad-copy`, `registry`, `router`
+  **Type:** mcp<br />**Domains:** mcp<br />**Provides:** `conversation-contract`<br />**Uses:** `component`, `copy-framework`, `hook-type`, `skill:meta-ad-copy`, `registry`, `router`
 </Accordion>
 
 {/* sd-wiring:end */}
