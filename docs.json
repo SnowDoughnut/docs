@@ -1067,7 +1067,8 @@
             "dropdown": "Components",
             "pages": [
               "visual-hooks",
-              "text-audio-hook-frameworks"
+              "text-audio-hook-frameworks",
+              "ad-formats"
             ]
           }
         ]
